@@ -6,8 +6,6 @@
 开发语言：Python 
 数据存储：MySQL 
 MySQL(ODS) -> Airflow(Python) -> MySQL(DWD))*
-<img width="1280" height="1730" alt="39cded2ffb21d6cda418e41bfd70e6b3" src="https://github.com/user-attachments/assets/809a084e-da4b-4f42-aa45-72f99ca38a0f" />
-
 核心清洗逻辑
 项目通过 Python 算子实现了以下数据治理规则：
 去空格处理：清除姓名字段前后的隐形空格（如  Alice -> Alice）。
@@ -23,15 +21,19 @@ MySQL(ODS) -> Airflow(Python) -> MySQL(DWD))*
 效果演示
 清洗前（ODS层 - users_raw表）：
 
-*(此处插入你刚才查出来的 5 条脏数据截图)*
+<img width="1584" height="264" alt="af2e99b61d9e9d0a1d0ceeb4d319b2b7" src="https://github.com/user-attachments/assets/1873c8ed-9137-4628-8f0b-0c9943dd4cbd" />
+
+
 
 清洗后（DWD层 - users_clean表）：
 
-*(此处插入你最终查出来的 3 条干净数据截图)*
+<img width="837" height="189" alt="0aa9c3e82e40947661eee6788653bb61" src="https://github.com/user-attachments/assets/88cf2911-1f27-4324-bf3c-be6dc0a80f73" />
+
 
 Airflow DAG 运行图：
 
-*(此处截一张 Airflow Graph 视图全绿的图)*
+<img width="2549" height="1242" alt="af0feaf81dde04f62423752e642298db" src="https://github.com/user-attachments/assets/b04f3c46-676b-4eba-8ad4-e7457dd5db3e" />
+
 
 踩坑与排障记录
 在容器化部署过程中，遇到了 MySQL  客户端认证插件不兼容及数据卷残留导致的权限报错（ERROR 1045 和 ERROR 1044）。
